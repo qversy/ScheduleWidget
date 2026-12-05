@@ -21,11 +21,17 @@ import java.util.Calendar
 class MainActivity : AppCompatActivity() {
 
     private val days = arrayOf("Пн", "Вт", "Ср", "Чт", "Пт", "Сб")
-    private val times = arrayOf(
+    private val normalTimes = arrayOf(
         "08:30–10:00", "10:10–11:40", "12:00–13:30",
         "13:40–15:10", "15:20–16:50", "17:00–18:30"
     )
+    private val shortTimes = arrayOf(
+        "08:30–09:40", "09:50–11:00", "11:10–12:20",
+        "12:30–13:40", "13:50–15:00", "15:10–16:20"
+    )
+
     private var selectedDay = 0
+    private val timeLabels = mutableListOf<TextView>()
     private val edits = mutableListOf<EditText>()
     private val dayButtons = mutableListOf<Button>()
     private lateinit var photoView: ImageView
@@ -59,7 +65,6 @@ class MainActivity : AppCompatActivity() {
         }
         root.addView(title)
 
-        // Вкладки дней недели
         val daysRow = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             setPadding(0, 0, 0, 30)
@@ -79,7 +84,6 @@ class MainActivity : AppCompatActivity() {
         }
         root.addView(daysRow)
 
-        // Поля ввода для 6 пар
         for (i in 0..5) {
             val row = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
@@ -87,7 +91,7 @@ class MainActivity : AppCompatActivity() {
                 setPadding(0, 10, 0, 10)
             }
             val timeLbl = TextView(this).apply {
-                text = "${i + 1}. ${times[i]}"
+                text = "${i + 1}. ${normalTimes[i]}"
                 setTextColor(Color.parseColor("#38BDF8"))
                 textSize = 13f
                 width = 270
@@ -107,13 +111,13 @@ class MainActivity : AppCompatActivity() {
                     override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
                 })
             }
+            timeLabels.add(timeLbl)
             edits.add(edit)
             row.addView(timeLbl)
             row.addView(edit)
             root.addView(row)
         }
 
-        // Кнопка загрузки фото
         val photoBtn = Button(this).apply {
             text = "🖼️ Загрузить фото расписания"
             setBackgroundColor(Color.parseColor("#0284C7"))
@@ -126,7 +130,6 @@ class MainActivity : AppCompatActivity() {
         }
         root.addView(photoBtn)
 
-        // Просмотр фото
         photoView = ImageView(this).apply {
             adjustViewBounds = true
             layoutParams = LinearLayout.LayoutParams(
@@ -145,8 +148,12 @@ class MainActivity : AppCompatActivity() {
     private fun selectDay(dayIdx: Int) {
         selectedDay = dayIdx
         val prefs = getSharedPreferences("schedule_prefs", Context.MODE_PRIVATE)
+        val isSaturday = (dayIdx == 5)
+        val currentTimes = if (isSaturday) shortTimes else normalTimes
+
         isUpdatingFields = true
         for (i in 0..5) {
+            timeLabels[i].text = "${i + 1}. ${currentTimes[i]}"
             edits[i].setText(prefs.getString("d${dayIdx}_p$i", ""))
         }
         isUpdatingFields = false
