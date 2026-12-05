@@ -5,27 +5,37 @@
     android:layout_height="match_parent"
     android:background="@drawable/widget_bg"
     android:orientation="vertical"
-    android:padding="14dp"
+    android:padding="12dp"
     android:gravity="center_vertical">
 
     <TextView
         android:id="@+id/widget_status"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Загрузка..."
+        android:text="Понедельник: Загрузка..."
         android:textColor="#38BDF8"
-        android:textSize="16sp"
+        android:textSize="15sp"
         android:textStyle="bold"
         android:maxLines="1"
         android:ellipsize="end" />
 
     <TextView
-        android:id="@+id/widget_sub"
+        android:id="@+id/widget_time_normal"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
-        android:text="1: 8:30 | 2: 10:10 | 3: 12:00"
+        android:text="Обычн.: 08:30–10:00"
+        android:textColor="#E2E8F0"
+        android:textSize="13sp"
+        android:maxLines="1" />
+
+    <TextView
+        android:id="@+id/widget_time_short"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="Сокр.: 08:30–09:40"
         android:textColor="#94A3B8"
         android:textSize="13sp"
-        android:maxLines="2" />
+        android:maxLines="1" />
 </LinearLayout>
